@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid Solar Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500&display=swap">
+<style>
+/* VOICE: a sales rep's pocket card, quick to scan on a phone in front of a homeowner.
+   IDEA: a menu board, sizes down the side and the four battery/inverter combos across.
+   PICTURE: the 4×4 price board itself, tiles warming from amber to deep orange as the price climbs.
+   COLOUR and TYPE: Helios dark (ink ground, orange as the light source), Roboto with Roboto Mono for pesos.
+   LAYOUT: board first, then each size's installment table, then what's included and the upgrade rules. */
+:root{color-scheme:dark;
+  --bg:#0A0A0B;--panel:#141417;--panel2:#1B1B1F;--line:rgba(255,255,255,.09);
+  --ink:#F4F4F2;--ink2:#BDBDC3;--ink3:#8B8B94;
+  --or:#ff9d01;--or2:#FFB33D;--on:#0A0A0B;--green:#4ADE80;
+  --font:'Roboto','Helvetica Neue',Arial,sans-serif;--mono:'Roboto Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:radial-gradient(60% 40% at 8% -6%,rgba(255,157,1,.16),transparent 70%),radial-gradient(40% 35% at 100% 100%,rgba(255,157,1,.08),transparent 70%);background-attachment:fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 56px;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px}
+.kicker{color:var(--or2);font-weight:700;font-size:14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:900;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:18px;margin:0}
+.lede{color:var(--ink2);margin:0;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink2)}
+.chip b{color:var(--ink);font-weight:500}
+.peso{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Price board */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,24px);display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:8px}
+.bh{font-size:13px;color:var(--ink3);padding:4px 6px;align-self:end}
+.bh.batt{grid-column:span 2;color:var(--ink);font-weight:700;font-size:15px;border-bottom:2px solid var(--or);padding-bottom:6px}
+.bh.inv{font-weight:500;color:var(--ink2)}
+.size{display:flex;flex-direction:column;justify-content:center;padding:10px 8px}
+.size b{font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1}
+.size small{color:var(--ink3);font-size:13px;margin-top:4px}
+.tile{border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;color:var(--on);position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -8px rgba(255,157,1,.5)}
+.tile .combo{display:none;font-size:13px;font-weight:700;opacity:.75}
+.tile .cash{font-family:var(--mono);font-size:clamp(17px,2.2vw,24px);font-weight:500;line-height:1.1;white-space:nowrap}
+.tile .mo{font-size:13px;font-weight:500;opacity:.8;white-space:nowrap}
+.tile .up{font-size:13px;font-weight:700;opacity:.7}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--ink3);font-size:13px}
+.ramp{width:140px;height:10px;border-radius:99px;background:linear-gradient(90deg,#FFD27A,#ff9d01,#D96A00)}
+.best{display:inline-block;background:var(--or);color:var(--on);font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px}
+
+/* Size detail cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card-top span{color:var(--ink3);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--ink3);font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td:first-child b{display:block;font-weight:700;color:var(--ink)}
+td:first-child small{color:var(--ink3);font-size:13px}
+td.cash{color:var(--or2);font-family:var(--mono)}
+td.peso{font-family:var(--mono)}
+tr:last-child td{border-bottom:0}
+.lowest{color:var(--green)}
+
+/* Info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2)}
+.box li::marker{color:var(--or)}
+.box b{color:var(--ink)}
+.pay{display:flex;flex-direction:column;gap:8px}
+.pay div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--ink2)}
+.pay div:last-child{border:0}
+.pay b{color:var(--ink);font-family:var(--mono);font-weight:500}
+footer{color:var(--ink3);font-size:13px}
+
+@media(max-width:700px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bh{display:none}
+  .size{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px;padding:14px 2px 2px}
+  .tile .combo{display:block}
+  table{font-size:13px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);white-space:normal}
+  .stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">Helios · Sales cheat sheet · Introductory prices</span>
+    <h1>Hybrid solar prices, 3.6 to 6 kWp</h1>
+    <p class="lede">Pick the size, then the battery, then the inverter. Every price is the full cash price with installation, VAT included. The smaller line is the lowest monthly on a 36-month card installment.</p>
+    <div class="chips">
+      <span class="chip"><b>625W</b> N-type bifacial panels</span>
+      <span class="chip"><b>5.12 kWh</b> or <b>16 kWh</b> LiFePO4 battery</span>
+      <span class="chip"><b>LuxPower</b> or <b>Hopetrek</b> hybrid inverter</span>
+      <span class="chip">VAT-inclusive</span>
+    </div>
+  </header>
+
+  <section class="board" aria-label="Price board">
+    <div class="grid" id="board"></div>
+    <div class="legend"><span>Lower price</span><span class="ramp" aria-hidden="true"></span><span>Higher price</span><span class="best">Lead with 5.12 kWh + LuxPower</span></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="h-inst">
+    <h2 id="h-inst">Monthly on credit card, 36 months</h2>
+    <p class="lede">Bank add-on rates: BDO +27%, RCBC +18%, UnionBank +27% on the cash price. RCBC is always the lowest monthly.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="info" aria-label="What to tell the client">
+    <div class="box">
+      <h3>Every package includes</h3>
+      <ul>
+        <li><b>Solar panels</b>, 625W each, count depends on size</li>
+        <li><b>Hybrid inverter</b>, LuxPower or Hopetrek</li>
+        <li><b>LiFePO4 battery</b>, 5.12 kWh or 16 kWh</li>
+        <li><b>Electrical parts, installation and testing</b></li>
+        <li><b>Delivery and logistics</b></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Upgrade math</h3>
+      <ul>
+        <li><b>16 kWh battery:</b> +₱85,000 at every size, with either inverter</li>
+        <li><b>Hopetrek inverter:</b> +₱15,000 at 3.6 kWp, +₱20,000 at 4, 5 and 6 kWp</li>
+        <li><b>Both upgrades:</b> add the two together</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Ways to pay, 5 kWp example</h3>
+      <div class="pay" id="pay"></div>
+    </div>
+  </section>
+
+  <footer>Prepared December 7, 2026. Introductory prices in Philippine pesos, VAT-inclusive, subject to site survey. Monthly amounts are the cash price plus the bank add-on, divided by 36.</footer>
+</div>
+<script>
+{
+const MONTHS = 36;
+const BANKS = [{ n: "BDO", r: 0.27 }, { n: "RCBC", r: 0.18 }, { n: "UnionBank", r: 0.27 }];
+const BATT_ADD = 85000;
+const SIZES = [
+  { kwp: "3.6", panels: 6, actual: "3.75", lux: 290000, hope: 305000 },
+  { kwp: "4", panels: 7, actual: "4.38", lux: 310000, hope: 330000 },
+  { kwp: "5", panels: 8, actual: "5.00", lux: 320000, hope: 340000 },
+  { kwp: "6", panels: 10, actual: "6.25", lux: 340000, hope: 360000 }
+];
+const COMBOS = [
+  { batt: "5.12 kWh", inv: "LuxPower", price: s => s.lux },
+  { batt: "5.12 kWh", inv: "Hopetrek", price: s => s.hope },
+  { batt: "16 kWh", inv: "LuxPower", price: s => s.lux + BATT_ADD },
+  { batt: "16 kWh", inv: "Hopetrek", price: s => s.hope + BATT_ADD }
+];
+const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
+const monthly = (p, r) => p * (1 + r) / MONTHS;
+const lowRate = Math.min(...BANKS.map(b => b.r));
+
+const all = SIZES.flatMap(s => COMBOS.map(c => c.price(s)));
+const lo = Math.min(...all), hi = Math.max(...all);
+const stops = [[255, 210, 122], [255, 157, 1], [217, 106, 0]];
+const heat = p => {
+  const t = (p - lo) / (hi - lo), seg = t < 0.5 ? 0 : 1, u = (t - seg * 0.5) * 2;
+  const c = stops[seg].map((v, i) => Math.round(v + (stops[seg + 1][i] - v) * u));
+  return `rgb(${c.join(",")})`;
+};
+
+let html = `<div class="bh"></div><div class="bh batt">5.12 kWh battery</div><div class="bh batt">16 kWh battery</div>` +
+  `<div class="bh">System size</div>` + COMBOS.map(c => `<div class="bh inv">${c.inv}</div>`).join("");
+for (const s of SIZES) {
+  html += `<div class="size"><b>${s.kwp} kWp</b><small>${s.panels} panels · ${s.actual} kWp actual</small></div>`;
+  for (const c of COMBOS) {
+    const p = c.price(s);
+    html += `<div class="tile" style="background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),${heat(p)}">` +
+      `<span class="combo">${c.batt} · ${c.inv}</span><span class="cash">${peso(p)}</span>` +
+      `<span class="mo">from ${peso(monthly(p, lowRate))}/mo</span></div>`;
+  }
+}
+document.getElementById("board").innerHTML = html;
+
+document.getElementById("cards").innerHTML = SIZES.map(s =>
+  `<article class="card"><div class="card-top"><h3>${s.kwp} kWp</h3><span>${s.panels} × 625W panels · ${s.actual} kWp actual</span></div>` +
+  `<table class="stack"><thead><tr><th>Option</th><th>Cash</th>${BANKS.map(b => `<th>${b.n} /mo</th>`).join("")}</tr></thead><tbody>` +
+  COMBOS.map(c => {
+    const p = c.price(s);
+    return `<tr><td><b>${c.batt}</b><small>${c.inv} inverter</small></td><td class="cash">${peso(p)}</td>` +
+      BANKS.map(b => `<td class="peso ${b.r === lowRate ? "lowest" : ""}">${peso(monthly(p, b.r))}</td>`).join("") + `</tr>`;
+  }).join("") + `</tbody></table></article>`).join("");
+
+const ex = SIZES[2].lux;
+document.getElementById("pay").innerHTML =
+  `<div><span>Cash, best price</span><b>${peso(ex)}</b></div>` +
+  `<div><span>Straight card, +3%</span><b>${peso(ex * 1.03)}</b></div>` +
+  BANKS.map(b => `<div><span>${b.n}, 36 months</span><b>${peso(monthly(ex, b.r))}/mo</b></div>`).join("");
+
+for (const c of document.querySelectorAll(".stack td")) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || "";
+}
+}
+</script>
+</body>
+</html>
